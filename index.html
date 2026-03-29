@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameX Pro</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Orbitron', sans-serif; }
+
+    .glow {
+      box-shadow: 0 0 20px #9333ea;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="bg-black text-white">
+
+  <!-- Navbar -->
+  <nav class="flex justify-between items-center p-6 sticky top-0 bg-black/80 backdrop-blur z-50">
+    <h1 class="text-2xl font-bold text-purple-500">GameX</h1>
+
+    <div class="flex items-center gap-6">
+      <a href="#" class="hover:text-purple-400">Home</a>
+      <a href="#features" class="hover:text-purple-400">Features</a>
+      <a href="#price" class="hover:text-purple-400">Pricing</a>
+
+      <!-- Cart -->
+      <div class="relative">
+        🛒
+        <span id="cart-count"
+          class="absolute -top-2 -right-3 bg-purple-600 text-xs px-2 rounded-full">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="text-center py-24 px-6 fade-up">
+    <h2 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">
+      Next Gen-X Console
+    </h2>
+
+    <p class="text-gray-400 mb-8 max-w-xl mx-auto">
+      Ultra-fast performance, stunning visuals, and immersive gameplay experience.
+    </p>
+
+    <button onclick="addToCart()"
+      class="bg-gradient-to-r from-purple-600 to-pink-500 px-10 py-3 rounded-full hover:scale-110 transition glow">
+      Add to Cart
+    </button>
+  </section>
+
+  <!-- Image -->
+  <div class="flex justify-center fade-up">
+    <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db"
+      class="w-[300px] md:w-[500px] rounded-xl shadow-2xl hover:scale-105 transition duration-500">
+  </div>
+
+  <!-- Features -->
+  <section id="features" class="py-20 px-6 fade-up">
+    <h2 class="text-3xl text-center mb-12">Features</h2>
+
+    <div class="grid md:grid-cols-3 gap-10 text-center">
+
+      <div class="bg-gray-900 p-6 rounded-xl hover:scale-105 transition">
+        <h3 class="text-xl mb-3">⚡ Ultra Speed</h3>
+        <p class="text-gray-400">Instant load with SSD</p>
+      </div>
+
+      <div class="bg-gray-900 p-6 rounded-xl hover:scale-105 transition">
+        <h3 class="text-xl mb-3">🎮 4K Gaming</h3>
+        <p class="text-gray-400">Crisp and smooth visuals</p>
+      </div>
+
+      <div class="bg-gray-900 p-6 rounded-xl hover:scale-105 transition">
+        <h3 class="text-xl mb-3">🔥 Ray Tracing</h3>
+        <p class="text-gray-400">Realistic lighting effects</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="price" class="text-center py-20 fade-up">
+    <h2 class="text-3xl mb-6">Price</h2>
+    <p class="text-5xl font-bold text-purple-500 mb-6">$499</p>
+
+    <button onclick="addToCart()"
+      class="bg-purple-600 px-10 py-3 rounded-full hover:bg-purple-700 glow">
+      Buy Now
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center p-6 border-t border-gray-800">
+    <p class="text-gray-500">© 2026 GameX Pro</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    let count = 0;
+
+    function addToCart() {
+      count++;
+      document.getElementById("cart-count").innerText = count;
+      alert("Added to cart 🛒");
+    }
+
+    // Scroll Animation
+    const elements = document.querySelectorAll(".fade-up");
+
+    function showOnScroll() {
+      elements.forEach(el => {
+        const position = el.getBoundingClientRect().top;
+        const screenHeight = window.innerHeight;
+
+        if (position < screenHeight - 100) {
+          el.classList.add("show");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", showOnScroll);
+    showOnScroll();
+  </script>
+
+</body>
+</html>
